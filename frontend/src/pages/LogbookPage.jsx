@@ -527,7 +527,7 @@ function LogbookPage() {
                   disabled={checkingIn || hasCheckedIn}
                   className="rounded-xl px-6 py-3 font-semibold"
                   style={{
-                    backgroundColor: "#aa3bff",
+                    backgroundColor: "var(--color-primary)",
                     color: "#fff",
                     opacity: hasCheckedIn ? 0.6 : 1,
                   }}
@@ -625,7 +625,7 @@ function LogbookPage() {
                   disabled={savingDaily || isWeekLocked}
                   className="rounded-xl px-6 py-3 font-semibold"
                   style={{
-                    backgroundColor: "#aa3bff",
+                    backgroundColor: "var(--color-primary)",
                     color: "#fff",
                     opacity: isWeekLocked ? 0.6 : 1,
                   }}
@@ -679,7 +679,7 @@ function LogbookPage() {
                     disabled={uploadingAttachment || isWeekLocked}
                     className="rounded-xl px-6 py-3 font-semibold"
                     style={{
-                      backgroundColor: "#aa3bff",
+                      backgroundColor: "var(--color-primary)",
                       color: "#fff",
                       opacity: isWeekLocked ? 0.6 : 1,
                     }}
@@ -719,7 +719,7 @@ function LogbookPage() {
                             rel="noreferrer"
                             className="rounded-xl px-4 py-2 font-semibold"
                             style={{
-                              backgroundColor: "#aa3bff",
+                              backgroundColor: "var(--color-primary)",
                               color: "#fff",
                             }}
                           >
@@ -844,7 +844,7 @@ function LogbookPage() {
                   disabled={savingWeekly || !canUseWeekly}
                   className="rounded-xl px-6 py-3 font-semibold"
                   style={{
-                    backgroundColor: "#aa3bff",
+                    backgroundColor: "var(--color-primary)",
                     color: "#fff",
                     opacity: !canUseWeekly ? 0.6 : 1,
                   }}
