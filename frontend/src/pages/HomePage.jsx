@@ -174,7 +174,7 @@ function HomePage() {
         {/* Grid background */}
         <div style={{
           position: "absolute", inset: 0, zIndex: 0,
-          backgroundImage: `linear-gradient(${isDark ? "#2a203a22" : "#06b6d40a"} 1px, transparent 1px), linear-gradient(90deg, ${isDark ? "#2a203a22" : "#06b6d40a"} 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(${isDark ? "#2a203a22" : "#22c55e0a"} 1px, transparent 1px), linear-gradient(90deg, ${isDark ? "#2a203a22" : "#22c55e0a"} 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }} />
 
@@ -182,7 +182,7 @@ function HomePage() {
         <div className="hero-glow" style={{
           position: "absolute", top: "15%", left: "50%", transform: "translateX(-50%)",
           width: "700px", height: "350px", zIndex: 0, pointerEvents: "none",
-          background: "radial-gradient(ellipse, #06b6d415 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, #22c55e15 0%, transparent 70%)",
         }} />
 
         <div style={{ position: "relative", zIndex: 1, maxWidth: "820px" }}>

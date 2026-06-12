@@ -245,7 +245,7 @@ function AdminPage() {
     { name: "Inactive", value: stats.inactive_students || 0 },
   ];
 
-  const pieColors = ["#06b6d4", "#e5e4e7"]; 
+  const pieColors = ["#22c55e", "#e5e4e7"]; 
 
   if (loading) {
     return (
@@ -328,7 +328,7 @@ function AdminPage() {
                   <XAxis dataKey="department" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="total" fill="#06b6d4" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="total" fill="#22c55e" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -343,7 +343,7 @@ function AdminPage() {
                   <XAxis dataKey="level" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="total" fill="#06b6d4" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="total" fill="#22c55e" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -359,7 +359,7 @@ function AdminPage() {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="assigned_students" fill="#06b6d4" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="assigned_students" fill="#22c55e" radius={[8, 8, 0, 0]} />
                   <Bar dataKey="pending_reviews" fill="#e5e4e7" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

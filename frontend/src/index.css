@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #06b6d4;
+  --color-primary: #22c55e;
   --color-dark: #08060d;
   --color-white: #ffffff;
   --color-gray: #e5e4e7;
@@ -60,7 +60,7 @@ body {
   border-radius: 12px;
   text-decoration: none;
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(6,182,212,0.12);
+  box-shadow: 0 6px 18px rgba(34,197,94,0.12);
 }
 .btn-primary:hover {
   transform: translateY(-3px);
