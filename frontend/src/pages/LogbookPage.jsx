@@ -479,7 +479,7 @@ function LogbookPage() {
             <div className="mb-6">
               <p
                 className="uppercase tracking-[0.2em] text-sm font-semibold mb-2"
-                style={{ color: "#aa3bff" }}
+                style={{ color: "var(--color-primary)" }}
               >
                 Attendance
               </p>
@@ -562,7 +562,7 @@ function LogbookPage() {
             <div className="mb-6">
               <p
                 className="uppercase tracking-[0.2em] text-sm font-semibold mb-2"
-                style={{ color: "#aa3bff" }}
+                style={{ color: "var(--color-primary)" }}
               >
                 Daily Logbook
               </p>
@@ -646,7 +646,7 @@ function LogbookPage() {
             <div className="mb-6">
               <p
                 className="uppercase tracking-[0.2em] text-sm font-semibold mb-2"
-                style={{ color: "#aa3bff" }}
+                style={{ color: "var(--color-primary)" }}
               >
                 Evidence Upload
               </p>
@@ -763,7 +763,7 @@ function LogbookPage() {
             <div className="mb-6">
               <p
                 className="uppercase tracking-[0.2em] text-sm font-semibold mb-2"
-                style={{ color: "#aa3bff" }}
+                style={{ color: "var(--color-primary)" }}
               >
                 Weekly Report
               </p>
@@ -880,7 +880,7 @@ function LogbookPage() {
           >
             <p
               className="uppercase tracking-[0.2em] text-sm font-semibold mb-4"
-              style={{ color: "#aa3bff" }}
+              style={{ color: "var(--color-primary)" }}
             >
               Week Progress
             </p>
@@ -928,7 +928,7 @@ function LogbookPage() {
           >
             <p
               className="uppercase tracking-[0.2em] text-sm font-semibold mb-4"
-              style={{ color: "#aa3bff" }}
+              style={{ color: "var(--color-primary)" }}
             >
               Attendance Details
             </p>
@@ -990,7 +990,7 @@ function LogbookPage() {
           >
             <p
               className="uppercase tracking-[0.2em] text-sm font-semibold mb-4"
-              style={{ color: "#aa3bff" }}
+              style={{ color: "var(--color-primary)" }}
             >
               History
             </p>

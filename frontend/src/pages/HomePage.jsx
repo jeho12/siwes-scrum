@@ -127,42 +127,39 @@ function HomePage() {
   };
 
   return (
-    <div style={{ backgroundColor: colors.bg, color: colors.text, minHeight: "100vh", fontFamily: "var(--font-sans, sans-serif)", overflowX: "hidden" }}>
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <div id="main" style={{ backgroundColor: colors.bg, color: colors.text, minHeight: "100vh", fontFamily: "var(--font-sans, sans-serif)", overflowX: "hidden" }}>
 
       {/* Navbar */}
-      <nav ref={navRef} style={{
+      <nav ref={navRef} aria-label="Main navigation" style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "1.2rem 2.5rem", borderBottom: `0.5px solid ${colors.border}`,
         position: "sticky", top: 0, zIndex: 100,
         backgroundColor: isDark ? "rgba(8,6,13,0.85)" : "rgba(244,243,236,0.85)",
         backdropFilter: "blur(12px)",
       }}>
-        <span style={{ fontSize: "15px", fontWeight: 500, color: "#aa3bff", letterSpacing: "0.15em", textTransform: "uppercase" }}>
+        <span style={{ fontSize: "15px", fontWeight: 500, color: "var(--color-primary)", letterSpacing: "0.15em", textTransform: "uppercase" }}>
           SIWES Cloud
         </span>
 
         <div style={{ display: "flex", gap: "2rem" }}>
           {["Features", "Roles", "About"].map((item) => (
             <a key={item} className="nav-link" href={`#${item.toLowerCase()}`} style={{
-              fontSize: "14px", color: colors.muted, textDecoration: "none", transition: "color 0.2s", display: "inline-block",
+              fontSize: "14px", color: colors.muted, textDecoration: "none", display: "inline-block",
             }}
               onMouseEnter={e => e.target.style.color = colors.text}
               onMouseLeave={e => e.target.style.color = colors.muted}
+              aria-label={`Navigate to ${item}`}
             >{item}</a>
           ))}
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-          <button onClick={toggleTheme} style={{
-            background: "transparent", border: `0.5px solid ${colors.border}`,
-            color: colors.text, padding: "0.45rem 1rem", borderRadius: "10px", fontSize: "13px", cursor: "pointer",
-          }}>
+          <button onClick={toggleTheme} className="btn-secondary" aria-pressed={isDark} style={{ border: `0.5px solid ${colors.border}`, cursor: "pointer" }}>
             {isDark ? "Light" : "Dark"}
           </button>
-          <Link to="/register" style={{
-            background: "#aa3bff", color: "#fff", padding: "0.5rem 1.2rem",
-            borderRadius: "10px", fontSize: "14px", fontWeight: 500, textDecoration: "none",
-          }}>
+          <Link to="/register" className="btn-primary" aria-label="Get started - register">
             Get Started
           </Link>
         </div>
@@ -177,7 +174,7 @@ function HomePage() {
         {/* Grid background */}
         <div style={{
           position: "absolute", inset: 0, zIndex: 0,
-          backgroundImage: `linear-gradient(${isDark ? "#2a203a22" : "#aa3bff0a"} 1px, transparent 1px), linear-gradient(90deg, ${isDark ? "#2a203a22" : "#aa3bff0a"} 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(${isDark ? "#2a203a22" : "#06b6d40a"} 1px, transparent 1px), linear-gradient(90deg, ${isDark ? "#2a203a22" : "#06b6d40a"} 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }} />
 
@@ -185,7 +182,7 @@ function HomePage() {
         <div className="hero-glow" style={{
           position: "absolute", top: "15%", left: "50%", transform: "translateX(-50%)",
           width: "700px", height: "350px", zIndex: 0, pointerEvents: "none",
-          background: "radial-gradient(ellipse, #aa3bff15 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, #06b6d415 0%, transparent 70%)",
         }} />
 
         <div style={{ position: "relative", zIndex: 1, maxWidth: "820px" }}>
@@ -193,11 +190,11 @@ function HomePage() {
             display: "inline-flex", alignItems: "center", gap: "8px",
             backgroundColor: isDark ? "#1a1426" : "#f0eef8",
             border: `0.5px solid ${isDark ? "#3a2a50" : "#d8d2f0"}`,
-            color: "#aa3bff", fontSize: "12px", fontWeight: 500,
+            color: "var(--color-primary)", fontSize: "12px", fontWeight: 500,
             letterSpacing: "0.15em", textTransform: "uppercase",
             padding: "0.4rem 1.1rem", borderRadius: "100px", marginBottom: "2rem",
           }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#aa3bff", display: "inline-block" }} />
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--color-primary)", display: "inline-block" }} />
             SIWES Monitoring System
           </div>
 
@@ -206,7 +203,7 @@ function HomePage() {
             lineHeight: 1.08, marginBottom: "1.5rem",
           }}>
             Your Industrial Training,{" "}
-            <em style={{ color: "#aa3bff", fontStyle: "normal" }}>Fully Digital.</em>
+            <em style={{ color: "var(--color-primary)", fontStyle: "normal" }}>Fully Digital.</em>
           </h1>
 
           <p ref={subRef} style={{
@@ -217,19 +214,8 @@ function HomePage() {
           </p>
 
           <div ref={btnsRef} style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/register" style={{
-              background: "#aa3bff", color: "#fff", padding: "0.8rem 2.2rem",
-              borderRadius: "12px", fontSize: "15px", fontWeight: 500, textDecoration: "none",
-            }}>
-              Get Started Free
-            </Link>
-            <Link to="/login" style={{
-              background: "transparent", color: colors.text,
-              padding: "0.8rem 2.2rem", borderRadius: "12px", fontSize: "15px",
-              border: `0.5px solid ${colors.border}`, textDecoration: "none",
-            }}>
-              Login to Dashboard
-            </Link>
+            <Link to="/register" className="btn-primary">Get Started Free</Link>
+            <Link to="/login" className="btn-secondary" style={{ border: `0.5px solid ${colors.border}` }}>Login to Dashboard</Link>
           </div>
         </div>
       </section>
@@ -243,7 +229,7 @@ function HomePage() {
           { num: "∞", label: "Log entries" },
         ].map((s) => (
           <div key={s.label} className="stat" style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "2.5rem", fontWeight: 500, color: "#aa3bff" }}>{s.num}</div>
+            <div style={{ fontSize: "2.5rem", fontWeight: 500, color: "var(--color-primary)" }}>{s.num}</div>
             <div style={{ fontSize: "13px", color: colors.muted, marginTop: "4px" }}>{s.label}</div>
           </div>
         ))}
@@ -251,7 +237,7 @@ function HomePage() {
 
       {/* Features */}
       <section id="features" style={{ padding: "5rem 2rem", maxWidth: "1100px", margin: "0 auto" }}>
-        <p style={{ textAlign: "center", fontSize: "12px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: "#aa3bff", marginBottom: "1rem" }}>
+        <p style={{ textAlign: "center", fontSize: "12px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--color-primary)", marginBottom: "1rem" }}>
           What's included
         </p>
         <h2 style={{ textAlign: "center", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 500, marginBottom: "3rem" }}>
@@ -280,7 +266,7 @@ function HomePage() {
                 border: `0.5px solid ${colors.border}`,
                 display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1.2rem",
               }}>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#aa3bff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d={card.icon} />
                 </svg>
               </div>
@@ -307,7 +293,7 @@ function HomePage() {
               background: colors.pillBg, border: `0.5px solid ${colors.pillBorder}`,
               borderRadius: "100px", padding: "0.6rem 1.4rem", fontSize: "14px", color: colors.muted,
             }}>
-              <strong style={{ color: "#aa3bff" }}>{r.role}</strong> — {r.desc}
+              <strong style={{ color: "var(--color-primary)" }}>{r.role}</strong> — {r.desc}
             </div>
           ))}
         </div>
@@ -322,7 +308,7 @@ function HomePage() {
           Join thousands of students tracking their SIWES the modern way.
         </p>
         <Link to="/register" style={{
-          background: "#aa3bff", color: "#fff", padding: "0.9rem 2.8rem",
+          background: "var(--color-primary)", color: "#fff", padding: "0.9rem 2.8rem",
           borderRadius: "12px", fontSize: "16px", fontWeight: 500, textDecoration: "none",
         }}>
           Create your account
@@ -337,6 +323,7 @@ function HomePage() {
         © 2026 SIWES Cloud — Cloud-Based SIWES Monitoring System
       </footer>
     </div>
+    </>
   );
 }
 

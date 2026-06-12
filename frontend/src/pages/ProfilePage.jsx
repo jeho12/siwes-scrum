@@ -462,7 +462,7 @@ function ProfilePage() {
             disabled={saving}
             className="rounded-xl px-6 py-3 font-semibold"
             style={{
-              backgroundColor: "#aa3bff",
+              backgroundColor: "var(--color-primary)",
               color: "#fff",
             }}
           >

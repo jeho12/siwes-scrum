@@ -50,7 +50,7 @@ function AppLayout({ title, subtitle, children }) {
       >
         <p
           className="uppercase tracking-[0.2em] text-sm font-semibold mb-8"
-          style={{ color: "#aa3bff" }}
+          style={{ color: "var(--color-primary)" }}
         >
           SIWES System
         </p>
@@ -66,12 +66,12 @@ function AppLayout({ title, subtitle, children }) {
                 className="block rounded-xl px-4 py-3 font-semibold transition"
                 style={{
                   backgroundColor: active
-                    ? "#aa3bff"
+                    ? "var(--color-primary)"
                     : isDark
                     ? "#1a1426"
                     : "#e5e4e7",
                   color: active ? "#fff" : isDark ? "#fff" : "#08060d",
-                }}
+                }} 
               >
                 {item.name}
               </Link>
@@ -93,7 +93,7 @@ function AppLayout({ title, subtitle, children }) {
               <div>
                 <p
                   className="uppercase tracking-[0.2em] text-sm font-semibold mb-2"
-                  style={{ color: "#aa3bff" }}
+                  style={{ color: "var(--color-primary)" }}
                 >
                   {title}
                 </p>
@@ -107,7 +107,7 @@ function AppLayout({ title, subtitle, children }) {
                 <button
                   onClick={toggleTheme}
                   className="rounded-xl px-4 py-3 font-semibold"
-                  style={{ backgroundColor: "#aa3bff", color: "#fff" }}
+                  style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}
                 >
                   {isDark ? "Light Mode" : "Dark Mode"}
                 </button>

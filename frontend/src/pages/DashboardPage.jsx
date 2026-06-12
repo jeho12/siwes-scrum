@@ -127,7 +127,7 @@ function DashboardPage() {
             <p className="text-sm opacity-80 mb-4">
               Keep your SIWES and school details updated.
             </p>
-            <Link to="/profile" style={{ color: "#aa3bff" }}>
+            <Link to="/profile" style={{ color: "var(--color-primary)" }}>
               Go to Profile
             </Link>
           </div>
@@ -145,7 +145,7 @@ function DashboardPage() {
                 to="/logbook"
                 className="rounded-xl px-5 py-3 font-semibold"
                 style={{
-                  backgroundColor: "#aa3bff",
+                  backgroundColor: "var(--color-primary)",
                   color: "#fff",
                 }}
               >
@@ -217,7 +217,7 @@ function DashboardPage() {
                 className="h-full rounded-full transition-all duration-500"
                 style={{
                   width: `${progressPercent}%`,
-                  backgroundColor: "#aa3bff",
+                  backgroundColor: "var(--color-primary)",
                 }}
               />
             </div>
@@ -236,7 +236,7 @@ function DashboardPage() {
                     className="rounded-xl px-3 py-4 text-center font-semibold"
                     style={{
                       backgroundColor: filled
-                        ? "#aa3bff"
+                        ? "var(--color-primary)"
                         : isDark
                         ? "#120d1d"
                         : "#fff",

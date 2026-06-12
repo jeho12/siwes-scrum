@@ -245,7 +245,7 @@ function AdminPage() {
     { name: "Inactive", value: stats.inactive_students || 0 },
   ];
 
-  const pieColors = ["#aa3bff", "#e5e4e7"];
+  const pieColors = ["#06b6d4", "#e5e4e7"]; 
 
   if (loading) {
     return (
@@ -328,7 +328,7 @@ function AdminPage() {
                   <XAxis dataKey="department" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="total" fill="#aa3bff" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="total" fill="#06b6d4" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -343,7 +343,7 @@ function AdminPage() {
                   <XAxis dataKey="level" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="total" fill="#aa3bff" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="total" fill="#06b6d4" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -359,7 +359,7 @@ function AdminPage() {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="assigned_students" fill="#aa3bff" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="assigned_students" fill="#06b6d4" radius={[8, 8, 0, 0]} />
                   <Bar dataKey="pending_reviews" fill="#e5e4e7" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -464,7 +464,7 @@ function AdminPage() {
                 onClick={createSupervisor}
                 disabled={creatingSupervisor}
                 className="rounded-xl px-6 py-3 font-semibold"
-                style={{ backgroundColor: "#aa3bff", color: "#fff" }}
+                style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}
               >
                 {creatingSupervisor ? "Creating..." : "Add Supervisor"}
               </button>
@@ -516,7 +516,7 @@ function AdminPage() {
                 onClick={createAdmin}
                 disabled={creatingAdmin}
                 className="rounded-xl px-6 py-3 font-semibold"
-                style={{ backgroundColor: "#aa3bff", color: "#fff" }}
+                style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}
               >
                 {creatingAdmin ? "Creating..." : "Add Admin"}
               </button>
@@ -635,7 +635,7 @@ function AdminPage() {
                       style={{
                         backgroundColor: isDark ? "#0f0a17" : "#fff",
                         color: isDark ? "#fff" : "#08060d",
-                        border: "1px solid #aa3bff",
+                        border: "1px solid var(--color-primary)",
                       }}
                     >
                       <option value="">Select Supervisor</option>

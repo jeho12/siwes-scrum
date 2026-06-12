@@ -120,7 +120,7 @@ function LoginPage() {
             disabled={loading}
             className="w-full rounded-xl py-3 font-semibold transition"
             style={{
-              backgroundColor: "#aa3bff",
+              backgroundColor: "var(--color-primary)",
               color: "#fff",
             }}
           >
@@ -130,7 +130,7 @@ function LoginPage() {
 
         <p className="mt-6 text-sm opacity-80">
           Don’t have an account?{" "}
-          <Link to="/register" style={{ color: "#aa3bff" }}>
+          <Link to="/register" style={{ color: "var(--color-primary)" }}>
             Register
           </Link>
         </p>

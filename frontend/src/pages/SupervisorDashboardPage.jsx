@@ -349,7 +349,7 @@ function SupervisorDashboardPage() {
               type="submit"
               disabled={scheduling}
               className="md:col-span-2 p-3 rounded-xl font-semibold"
-              style={{ backgroundColor: "#aa3bff", color: "#ffffff" }}
+              style={{ backgroundColor: "var(--color-primary)", color: "#ffffff" }}
             >
               {scheduling ? "Scheduling..." : "Schedule"}
             </button>

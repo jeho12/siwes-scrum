@@ -142,7 +142,7 @@ function SupervisorWeekReviewPage() {
                         target="_blank"
                         rel="noreferrer"
                         className="block"
-                        style={{ color: "#aa3bff" }}
+                        style={{ color: "var(--color-primary)" }}
                       >
                         {file.file_name}
                       </a>
@@ -231,7 +231,7 @@ function SupervisorWeekReviewPage() {
               disabled={saving}
               className="rounded-xl px-6 py-3 font-semibold"
               style={{
-                backgroundColor: "#aa3bff",
+                backgroundColor: "var(--color-primary)",
                 color: "#fff",
               }}
             >

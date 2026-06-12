@@ -131,7 +131,7 @@ const handleSubmit = async (e) => {
             disabled={loading}
             className="w-full rounded-xl py-3 font-semibold transition"
             style={{
-              backgroundColor: "#aa3bff",
+              backgroundColor: "var(--color-primary)",
               color: "#fff",
             }}
           >
@@ -141,7 +141,7 @@ const handleSubmit = async (e) => {
 
         <p className="mt-6 text-sm opacity-80">
           Already have an account?{" "}
-          <Link to="/login" style={{ color: "#aa3bff" }}>
+          <Link to="/login" style={{ color: "var(--color-primary)" }}>
             Login
           </Link>
         </p>

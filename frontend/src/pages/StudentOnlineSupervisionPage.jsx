@@ -148,7 +148,7 @@ function StudentOnlineSupervisionPage() {
                     disabled={isJoining}
                     className="px-5 py-2 rounded-xl font-semibold"
                     style={{
-                      backgroundColor: "#aa3bff",
+                      backgroundColor: "var(--color-primary)",
                       color: "#ffffff",
                     }}
                   >
@@ -174,4 +174,4 @@ function StudentOnlineSupervisionPage() {
   );
 }
 
-export default StudentOnlineSupervisionPage;ffffffffffff
+export default StudentOnlineSupervisionPage;
