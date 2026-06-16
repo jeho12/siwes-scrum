@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
@@ -140,7 +140,7 @@ function LogbookPage() {
     setAttendanceStatus(response.data.attendance || null);
   };
 
-  const initializePage = async () => {
+  const initializePage = useCallback(async () => {
     setLoading(true);
     setError("");
     setMessage("");
@@ -178,12 +178,12 @@ function LogbookPage() {
     }
 
     setLoading(false);
-  };
+  }, [authHeaders]);
 
   useEffect(() => {
     if (!token) return;
     initializePage();
-  }, [token]);
+  }, [token, initializePage]);
 
   const handleDailyChange = (e) => {
     setFormData((prev) => ({
