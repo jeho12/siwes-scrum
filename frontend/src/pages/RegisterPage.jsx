@@ -28,23 +28,31 @@ function RegisterPage() {
   };
 
 const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError("");
-  setLoading(true);
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
-  try {
-    await register(formData);
-    navigate("/profile");
-  } catch (err) {
-    setError(
-      err?.response?.data?.message ||
-        "Registration failed. Please check your details."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+    try {
+      await register(formData);
+      navigate("/profile");
+    } catch (err) {
+      const response = err?.response?.data;
+      const validationErrors = response?.errors;
+      const firstValidationMessage = validationErrors
+        ? Object.values(validationErrors)
+            .flat()
+            .filter(Boolean)[0]
+        : null;
 
+      setError(
+        firstValidationMessage ||
+          response?.message ||
+          "Registration failed. Please check your details."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div
       className="min-h-screen flex items-center justify-center px-6"
