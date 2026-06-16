@@ -14,10 +14,44 @@ function LogbookPage() {
   const [attendanceStatus, setAttendanceStatus] = useState(null);
 
   const [formData, setFormData] = useState({
-    time_in: "",
-    time_out: "",
     activity: "",
   });
+
+  const [timeInputs, setTimeInputs] = useState({
+    time_in_hour: "08",
+    time_in_minute: "00",
+    time_in_period: "AM",
+    time_out_hour: "05",
+    time_out_minute: "00",
+    time_out_period: "PM",
+  });
+
+  const parse12Hour = ({ hour, minute, period }) => {
+    if (!hour || !minute || !period) return "";
+    let numericHour = parseInt(hour, 10);
+    if (Number.isNaN(numericHour)) return "";
+    if (period === "PM" && numericHour < 12) {
+      numericHour += 12;
+    }
+    if (period === "AM" && numericHour === 12) {
+      numericHour = 0;
+    }
+    return `${String(numericHour).padStart(2, "0")}:${minute}`;
+  };
+
+  const loadTimeInputs = (time24, prefix) => {
+    if (!time24) return {};
+    const [hourString, minute] = time24.split(":");
+    const hour = parseInt(hourString, 10);
+    if (Number.isNaN(hour) || !minute) return {};
+    const period = hour >= 12 ? "PM" : "AM";
+    const hour12 = hour % 12 === 0 ? 12 : hour % 12;
+    return {
+      [`${prefix}_hour`]: String(hour12).padStart(2, "0"),
+      [`${prefix}_minute`]: minute,
+      [`${prefix}_period`]: period,
+    };
+  };
 
   const [weeklyData, setWeeklyData] = useState({
     projects: "",
@@ -61,7 +95,7 @@ function LogbookPage() {
     );
   }, [todayData]);
 
-  const fetchToday = async () => {
+  const fetchToday = useCallback(async () => {
     const response = await api.get("/logbook/today", {
       headers: authHeaders,
     });
@@ -70,19 +104,26 @@ function LogbookPage() {
 
     if (response.data.today_entry) {
       setFormData({
-        time_in: response.data.today_entry.time_in
-          ? response.data.today_entry.time_in.slice(0, 5)
-          : "",
-        time_out: response.data.today_entry.time_out
-          ? response.data.today_entry.time_out.slice(0, 5)
-          : "",
         activity: response.data.today_entry.activity || "",
       });
+
+      setTimeInputs((prev) => ({
+        ...prev,
+        ...loadTimeInputs(response.data.today_entry.time_in, "time_in"),
+        ...loadTimeInputs(response.data.today_entry.time_out, "time_out"),
+      }));
     } else {
       setFormData({
-        time_in: "",
-        time_out: "",
         activity: "",
+      });
+
+      setTimeInputs({
+        time_in_hour: "08",
+        time_in_minute: "00",
+        time_in_period: "AM",
+        time_out_hour: "05",
+        time_out_minute: "00",
+        time_out_period: "PM",
       });
     }
 
@@ -122,23 +163,23 @@ function LogbookPage() {
         work_done: "",
       });
     }
-  };
+  }, [authHeaders]);
 
-  const fetchHistory = async () => {
+  const fetchHistory = useCallback(async () => {
     const response = await api.get("/logbook/history", {
       headers: authHeaders,
     });
 
     setHistory(response.data.weeks || []);
-  };
+  }, [authHeaders]);
 
-  const fetchAttendanceStatus = async () => {
+  const fetchAttendanceStatus = useCallback(async () => {
     const response = await api.get("/attendance/status", {
       headers: authHeaders,
     });
 
     setAttendanceStatus(response.data.attendance || null);
-  };
+  }, [authHeaders]);
 
   const initializePage = useCallback(async () => {
     setLoading(true);
@@ -178,7 +219,7 @@ function LogbookPage() {
     }
 
     setLoading(false);
-  }, [authHeaders]);
+  }, [fetchToday, fetchHistory, fetchAttendanceStatus]);
 
   useEffect(() => {
     if (!token) return;
@@ -186,9 +227,19 @@ function LogbookPage() {
   }, [token, initializePage]);
 
   const handleDailyChange = (e) => {
+    const { name, value } = e.target;
+
+    if (name.startsWith("time_in_") || name.startsWith("time_out_")) {
+      setTimeInputs((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+      return;
+    }
+
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: value,
     }));
   };
 
@@ -233,9 +284,25 @@ function LogbookPage() {
     setError("");
 
     try {
-      const response = await api.post("/logbook/today", formData, {
-        headers: authHeaders,
-      });
+      const response = await api.post(
+        "/logbook/today",
+        {
+          ...formData,
+          time_in: parse12Hour({
+            hour: timeInputs.time_in_hour,
+            minute: timeInputs.time_in_minute,
+            period: timeInputs.time_in_period,
+          }),
+          time_out: parse12Hour({
+            hour: timeInputs.time_out_hour,
+            minute: timeInputs.time_out_minute,
+            period: timeInputs.time_out_period,
+          }),
+        },
+        {
+          headers: authHeaders,
+        }
+      );
 
       setMessage(response.data.message);
       await Promise.all([
@@ -572,6 +639,9 @@ function LogbookPage() {
                   ? `${todayData.day_name.charAt(0).toUpperCase()}${todayData.day_name.slice(1)} · ${todayData.today}`
                   : "Today"}
               </p>
+              <p className="text-sm opacity-80 mt-3">
+                Need help? Use the time controls below to select hour, minute, and AM/PM. The app converts your selection into the backend’s 24-hour format automatically.
+              </p>
             </div>
 
             {todayData?.can_submit === false ? (
@@ -580,30 +650,124 @@ function LogbookPage() {
               </div>
             ) : (
               <form onSubmit={saveDailyLog} className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <input
-                    type="time"
-                    name="time_in"
-                    value={formData.time_in}
-                    onChange={handleDailyChange}
-                    className="rounded-xl px-4 py-3 outline-none"
-                    style={{
-                      backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
-                      color: isDark ? "#fff" : "#08060d",
-                    }}
-                  />
+                <div className="grid gap-4">
+                  <p className="text-sm opacity-80">
+                    Select the time using the clock controls below and choose AM or PM.
+                  </p>
 
-                  <input
-                    type="time"
-                    name="time_out"
-                    value={formData.time_out}
-                    onChange={handleDailyChange}
-                    className="rounded-xl px-4 py-3 outline-none"
-                    style={{
-                      backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
-                      color: isDark ? "#fff" : "#08060d",
-                    }}
-                  />
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Time In</label>
+                      <div className="grid grid-cols-3 gap-2">
+                        <select
+                          name="time_in_hour"
+                          value={timeInputs.time_in_hour}
+                          onChange={handleDailyChange}
+                          className="rounded-xl px-3 py-3 outline-none"
+                          style={{
+                            backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
+                            color: isDark ? "#fff" : "#08060d",
+                          }}
+                        >
+                          {[...Array(12)].map((_, index) => {
+                            const hour = String(index + 1).padStart(2, "0");
+                            return (
+                              <option key={hour} value={hour}>
+                                {hour}
+                              </option>
+                            );
+                          })}
+                        </select>
+
+                        <select
+                          name="time_in_minute"
+                          value={timeInputs.time_in_minute}
+                          onChange={handleDailyChange}
+                          className="rounded-xl px-3 py-3 outline-none"
+                          style={{
+                            backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
+                            color: isDark ? "#fff" : "#08060d",
+                          }}
+                        >
+                          {['00', '15', '30', '45'].map((minute) => (
+                            <option key={minute} value={minute}>
+                              {minute}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          name="time_in_period"
+                          value={timeInputs.time_in_period}
+                          onChange={handleDailyChange}
+                          className="rounded-xl px-3 py-3 outline-none"
+                          style={{
+                            backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
+                            color: isDark ? "#fff" : "#08060d",
+                          }}
+                        >
+                          <option value="AM">AM</option>
+                          <option value="PM">PM</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Time Out</label>
+                      <div className="grid grid-cols-3 gap-2">
+                        <select
+                          name="time_out_hour"
+                          value={timeInputs.time_out_hour}
+                          onChange={handleDailyChange}
+                          className="rounded-xl px-3 py-3 outline-none"
+                          style={{
+                            backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
+                            color: isDark ? "#fff" : "#08060d",
+                          }}
+                        >
+                          {[...Array(12)].map((_, index) => {
+                            const hour = String(index + 1).padStart(2, "0");
+                            return (
+                              <option key={hour} value={hour}>
+                                {hour}
+                              </option>
+                            );
+                          })}
+                        </select>
+
+                        <select
+                          name="time_out_minute"
+                          value={timeInputs.time_out_minute}
+                          onChange={handleDailyChange}
+                          className="rounded-xl px-3 py-3 outline-none"
+                          style={{
+                            backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
+                            color: isDark ? "#fff" : "#08060d",
+                          }}
+                        >
+                          {['00', '15', '30', '45'].map((minute) => (
+                            <option key={minute} value={minute}>
+                              {minute}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          name="time_out_period"
+                          value={timeInputs.time_out_period}
+                          onChange={handleDailyChange}
+                          className="rounded-xl px-3 py-3 outline-none"
+                          style={{
+                            backgroundColor: isDark ? "#1a1426" : "#f7f7f7",
+                            color: isDark ? "#fff" : "#08060d",
+                          }}
+                        >
+                          <option value="AM">AM</option>
+                          <option value="PM">PM</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <textarea
